@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Enhanced HTML5 Form — enhanced-form.html</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Arial;margin:24px;background:#f7fafc;color:#0f172a}
+    header{margin-bottom:18px}
+    .container{max-width:900px;margin:0 auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,.08)}
+    label{display:block;margin-top:12px;font-weight:600}
+    input,select,textarea{width:100%;padding:8px;margin-top:6px;border:1px solid #cbd5e1;border-radius:8px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .actions{display:flex;gap:12px;margin-top:14px}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{border:1px solid #e2e8f0;padding:8px;text-align:left}
+    .media{display:flex;gap:12px;margin-top:12px}
+    .note{font-size:.9rem;color:#475569;margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Enhanced HTML5 Form</h1>
+      <p class="note">This single file demonstrates lists, tables, media, and a complete HTML5 form with a variety of input fields and proper attributes (placeholder, required, autocomplete, readonly).</p>
+    </header>
+
+    <section>
+      <h2>Project Checklist</h2>
+      <ol>
+        <li>Create <strong>enhanced-form.html</strong> and include the required elements.</li>
+        <li>Make sure form fields use <code>placeholder</code>, <code>required</code>, <code>autocomplete</code>, and <code>readonly</code> where appropriate.</li>
+        <li>Include lists, tables, and media (image + video).</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Reference Table</h2>
+      <table>
+        <thead>
+          <tr><th>Field</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Full name</td><td>Text input, required, autocomplete="name"</td></tr>
+          <tr><td>Email</td><td>Email input, required, autocomplete="email"</td></tr>
+          <tr><td>Phone</td><td>Telephone input, pattern and autocomplete="tel"</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Media</h2>
+      <div class="media">
+        <!-- Example image (hotlinking a free image) -->
+        <figure style="flex:1">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Small_cactus.jpg/640px-Small_cactus.jpg" alt="Small cactus" style="width:100%;height:auto;border-radius:8px">
+          <figcaption style="font-size:.85rem;color:#64748b">Example image included to satisfy media requirement.</figcaption>
+        </figure>
+
+        <!-- Embedded video (YouTube) -->
+        <div style="flex:1">
+          <iframe width="100%" height="200" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+          <div style="font-size:.85rem;color:#64748b;margin-top:6px">Example embedded video (YouTube).</div>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+    <form action="#" method="post" enctype="multipart/form-data" autocomplete="on" novalidate>
+      <fieldset>
+        <legend>Personal Information</legend>
+        <div class="row">
+          <div>
+            <label for="fullname">Full name</label>
+            <input id="fullname" name="fullname" type="text" placeholder="e.g. Jane Doe" required autocomplete="name">
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="+254 7xx xxx xxx" pattern="\+?[0-9\s-]{7,20}" autocomplete="tel">
+
+            <label for="username">Username (readonly)</label>
+            <input id="username" name="username" type="text" value="student001" readonly autocomplete="username">
+          </div>
+
+          <div>
+            <label for="dob">Date of birth</label>
+            <input id="dob" name="dob" type="date" required autocomplete="bday">
+
+            <label for="timepref">Preferred contact time</label>
+            <input id="timepref" name="timepref" type="time" autocomplete="off">
+
+            <label for="favcolor">Favorite color</label>
+            <input id="favcolor" name="favcolor" type="color" value="#0066cc">
+
+            <label for="profilepic">Upload profile picture</label>
+            <input id="profilepic" name="profilepic" type="file" accept="image/*">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Account & Preferences</legend>
+
+        <label for="password">Create a password</label>
+        <input id="password" name="password" type="password" placeholder="Choose a strong password" required autocomplete="new-password">
+
+        <label for="website">Personal website</label>
+        <input id="website" name="website" type="url" placeholder="https://your.site" autocomplete="url">
+
+        <label for="bio">Short bio</label>
+        <textarea id="bio" name="bio" rows="4" placeholder="Tell us about yourself..." maxlength="500"></textarea>
+
+        <label for="role">Role</label>
+        <select id="role" name="role" required>
+          <option value="">-- Select role --</option>
+          <option>Student</option>
+          <option>Teacher</option>
+          <option>Reviewer</option>
+        </select>
+
+        <label>Preferences</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <label><input type="checkbox" name="prefs" value="newsletter"> Subscribe to newsletter</label>
+          <label><input type="checkbox" name="prefs" value="updates"> Receive updates</label>
+        </div>
+
+        <label>Gender</label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <label><input type="radio" name="gender" value="female"> Female</label>
+          <label><input type="radio" name="gender" value="male"> Male</label>
+          <label><input type="radio" name="gender" value="other"> Other</label>
+        </div>
+
+        <label for="rating">Satisfaction rating (0–10)</label>
+        <input id="rating" name="rating" type="range" min="0" max="10" value="7">
+
+        <label for="quantity">Number of dependents</label>
+        <input id="quantity" name="quantity" type="number" min="0" max="20" step="1" value="0" autocomplete="off">
+
+        <label for="search">Search (example of search input)</label>
+        <input id="search" name="search" type="search" placeholder="Search within form...">
+
+        <label for="country">Country (datalist example)</label>
+        <input list="countries" id="country" name="country" placeholder="Start typing...">
+        <datalist id="countries">
+          <option value="Kenya">
+          <option value="Uganda">
+          <option value="Tanzania">
+          <option value="Rwanda">
+          <option value="South Africa">
+        </datalist>
+      </fieldset>
+
+      <fieldset>
+        <legend>Survey</legend>
+        <label for="consent">Do you agree to the terms?</label>
+        <select id="consent" name="consent" required>
+          <option value="">-- Choose --</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+
+        <label for="comments">Additional comments</label>
+        <textarea id="comments" name="comments" rows="3" placeholder="Any additional info... (optional)"></textarea>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+      </div>
+    </form>
+
+    <footer style="margin-top:18px;font-size:.85rem;color:#475569">
+      <p>How to use: Save this file as <code>enhanced-form.html</code>, open it in a browser to test, then push to your GitHub repo as required by your assignment.</p>
+    </footer>
+  </div>
+</body>
+</html>
